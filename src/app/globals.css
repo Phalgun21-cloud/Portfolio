@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  
+  /* Calm Muted Accents */
+  --color-soft-blue: var(--soft-blue);
+  --color-soft-green: var(--soft-green);
+  --color-soft-lavender: var(--soft-lavender);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+}
+
+:root {
+  /* Calm deep-neutral theme */
+  --background: #1C1C1A; /* Soft deep neutral */
+  --foreground: #EAEAEA; /* Soft off-white */
+  --card: #222220;
+  --card-foreground: #EAEAEA;
+  --popover: #222220;
+  --popover-foreground: #EAEAEA;
+  
+  /* Muted Accents */
+  --soft-blue: #A8C7FA;
+  --soft-green: #B4C8B5;
+  --soft-lavender: #D0C4DF;
+  
+  --primary: var(--soft-blue);
+  --primary-foreground: #1C1C1A;
+  --secondary: #2C2C2A;
+  --secondary-foreground: #EAEAEA;
+  --muted: #2A2A28;
+  --muted-foreground: #A0A0A0; /* Soft gray for readability */
+  --accent: #2C2C2A;
+  --accent-foreground: var(--soft-blue);
+  --destructive: #E4A1A1;
+  --border: rgba(255, 255, 255, 0.05);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: var(--soft-blue);
+  --radius: 1.5rem;
+
+  /* Surfaces */
+  --surface: rgba(255, 255, 255, 0.02);
+  --surface-hover: rgba(255, 255, 255, 0.04);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-soft-blue/20 selection:text-soft-blue;
+    /* Remove high-contrast default scrollbar */
+    scrollbar-color: var(--muted) var(--background);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+  
+  /* Utilities for soft floating */
+  .floating-panel {
+    @apply bg-[var(--surface)] border border-white/[0.03] shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-md rounded-[var(--radius-2xl)];
+  }
+}
