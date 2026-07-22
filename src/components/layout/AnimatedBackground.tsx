@@ -41,7 +41,7 @@ export default function AnimatedBackground() {
       />
 
       <motion.div
-        className="absolute top-[40%] right-[30%] w-[30vw] h-[30vw] rounded-full bg-soft-green/20 blur-[100px]"
+        className="absolute top-[40%] right-[30%] w-[30vw] h-[30vw] rounded-full bg-purple-500/10 blur-[100px]"
         animate={prefersReducedMotion ? {} : {
           x: [0, 80, -80, 0],
           y: [0, 60, -60, 0],

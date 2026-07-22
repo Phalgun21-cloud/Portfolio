@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <Preloader />
       <Navbar />
-      <main className="flex flex-col min-h-screen">
+      <main className="flex flex-col min-h-screen relative z-10">
         <Hero />
         <About />
         <Projects />

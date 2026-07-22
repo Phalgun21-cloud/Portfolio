@@ -86,7 +86,6 @@
     @apply font-heading tracking-tight;
   }
   
-  /* Utilities for soft floating */
   .floating-panel {
     @apply bg-[var(--surface)] border border-white/[0.03] shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-md rounded-[var(--radius-2xl)];
   }
