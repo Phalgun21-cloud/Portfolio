@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { cn } from "@/lib/utils";
+import { ThemeTogglerButton } from "@/components/animate-ui/components/buttons/theme-toggler";
 
 const navItems = [
   { id: "hero", name: "Home", color: "bg-soft-blue" },
@@ -86,6 +87,9 @@ export default function Navbar() {
             );
           })}
         </nav>
+        <div className="flex items-center ml-4">
+          <ThemeTogglerButton variant="ghost" size="icon" direction="bottom" modes={["light", "dark", "system"]} />
+        </div>
       </div>
     </motion.header>
   );

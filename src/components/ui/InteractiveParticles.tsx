@@ -303,7 +303,6 @@ export function InteractiveParticles({
 
     let fovHeight = 2 * Math.tan((camera.fov * Math.PI) / 180 / 2) * camera.position.z;
 
-    const clock = new THREE.Clock(true);
     const container3D = new THREE.Object3D();
     scene.add(container3D);
 
@@ -461,8 +460,11 @@ export function InteractiveParticles({
     window.addEventListener("resize", applySize);
 
     // ── loop ──────────────────────────────────────────────────────────────────
+    let lastTime = performance.now();
     renderer.setAnimationLoop(() => {
-      const delta = clock.getDelta();
+      const now = performance.now();
+      const delta = (now - lastTime) / 1000;
+      lastTime = now;
       if (touch) touch.update();
       if (uniforms) uniforms.uTime.value += delta;
       renderer.render(scene, camera);

@@ -3,6 +3,7 @@ import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/providers/LenisProvider";
 import GsapProvider from "@/components/providers/GsapProvider";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import CustomCursor from "@/components/ui/CustomCursor";
 import AnimatedBackground from "@/components/layout/AnimatedBackground";
 
@@ -30,13 +31,21 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${outfit.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans text-foreground bg-background">
-        <AnimatedBackground />
-        <CustomCursor />
-        <GsapProvider>
-          <LenisProvider>{children}</LenisProvider>
-        </GsapProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <AnimatedBackground />
+          <CustomCursor />
+          <GsapProvider>
+            <LenisProvider>{children}</LenisProvider>
+          </GsapProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

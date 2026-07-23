@@ -480,9 +480,11 @@ export function WaveGridBackground({
     window.addEventListener("resize", applySize);
 
     // ── Animation loop ─────────────────────────────────────────────────────
-    const clock = new THREE.Clock();
+    let lastTime = performance.now();
     renderer.setAnimationLoop(() => {
-      const delta = clock.getDelta();
+      const now = performance.now();
+      const delta = (now - lastTime) / 1000;
+      lastTime = now;
       const p = propsRef.current;
 
       // Reflect live prop changes into the shader uniforms.

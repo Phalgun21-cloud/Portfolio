@@ -45,9 +45,9 @@ export default function Hero() {
         <WaveGridBackground 
           colorBackground="#2C2C2A"
           colorBase="#3A3A3A"
-          colorHigh="#0ea5e9"
+          colorHigh="#7dd3fc"
           waveSpeed={4.5}
-          waveWidth={2.0}
+          waveWidth={1.0}
           waveFrequency={0.5}
           waveAmplitude={0.25}
           waveJitter={0.02}
@@ -55,16 +55,6 @@ export default function Hero() {
       </div>
       <div className="container mx-auto px-6 max-w-4xl flex flex-col items-center text-center z-10 pt-20">
 
-        
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: [0.25, 1, 0.5, 1], delay: 0.2 }}
-        >
-          <MotionBadge variant="outline" className="mb-8 px-4 py-1.5 text-sm interactive backdrop-blur-md bg-white/5 border-white/10 hover:bg-white/10 text-foreground transition-all">
-            Available for new opportunities
-          </MotionBadge>
-        </motion.div>
 
         <h1 className="sr-only">Crafting calm & lively experiences.</h1>
 
