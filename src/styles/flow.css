@@ -1,0 +1,88 @@
+/* Section transitions. Every block with [data-flow] flows in as it enters the
+   screen and out as it leaves, in both scroll directions, tied to the scroll
+   itself. Transform and opacity only, with fixed values in every keyframe (no
+   CSS variables inside them), so it all runs on the compositor; a block picks
+   its keyframes by name through --fin / --fout.
+
+   left/right  slide in from a side          rise  tips up from below (panels)
+   up          rises gently (default)        head  headings: exit only (words
+   soft        short fade for page-end copy        have their own entrance) */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-flow] {
+      --fin: in-up; --fout: out-up;
+      animation-name: var(--fin), var(--fout);
+      animation-duration: auto, auto;
+      animation-timing-function: cubic-bezier(.2, .75, .3, 1), cubic-bezier(.55, 0, .85, .5);
+      animation-fill-mode: both, forwards;
+      animation-timeline: view(), view();
+      animation-range: cover 0% cover 17vh, cover calc(100% - 19vh) cover calc(100% - 5vh);
+    }
+    [data-flow="left"] { --fin: in-left; --fout: out-left; }
+    [data-flow="right"] { --fin: in-right; --fout: out-right; }
+    [data-flow="rise"] { --fin: in-rise; --fout: out-rise; }
+    [data-flow="head"] {
+      animation-name: out-head; animation-duration: auto; animation-fill-mode: forwards;
+      animation-timing-function: cubic-bezier(.55, 0, .85, .5);
+      animation-timeline: view(); animation-range: cover calc(100% - 15vh) cover calc(100% - 4vh);
+    }
+    [data-flow="soft"] {
+      animation-name: in-soft; animation-duration: auto; animation-fill-mode: both;
+      animation-timing-function: cubic-bezier(.2, .75, .3, 1);
+      animation-timeline: view(); animation-range: cover 0% cover 10vh;
+    }
+    /* Screens inside project cards tip up into place after the card arrives. */
+    .pj-tilt {
+      animation-name: flow-tilt; animation-duration: auto; animation-fill-mode: both;
+      animation-timing-function: cubic-bezier(.2, .75, .3, 1);
+      animation-timeline: view(); animation-range: cover 0% cover 34vh;
+    }
+    /* Each line of card copy settles a moment after the one above it. */
+    .pj-copy > * {
+      animation-name: flow-line; animation-duration: auto; animation-fill-mode: both;
+      animation-timing-function: cubic-bezier(.2, .75, .3, 1);
+      animation-timeline: view(); animation-range: cover 1vh cover 13vh;
+    }
+    /* The hero hands over to the page as it scrolls away. */
+    .hero-copy { animation: hero-leave linear both; animation-timeline: scroll(root); animation-range: 24vh 78vh; }
+    .hero-stages { animation: hero-leave linear both; animation-timeline: scroll(root); animation-range: 14vh 60vh; }
+    /* Never leave a keyboard user on half-faded content. */
+    [data-flow]:has(:focus-visible), [data-flow]:has(:focus-visible) .pj-copy > *, [data-flow]:focus-visible { animation: none; }
+  }
+}
+@media (max-width: 760px) {
+  [data-flow="left"], [data-flow="right"], [data-flow="rise"], [data-flow="up"] { --fin: in-phone !important; --fout: out-phone !important; }
+}
+
+@keyframes in-up { from { opacity: 0; transform: perspective(1400px) translate3d(0, 60px, 0) scale(.975); } to { opacity: 1; transform: none; } }
+@keyframes in-left { from { opacity: 0; transform: perspective(1400px) translate3d(-72px, 30px, 0) scale(.975); } to { opacity: 1; transform: none; } }
+@keyframes in-right { from { opacity: 0; transform: perspective(1400px) translate3d(72px, 30px, 0) scale(.975); } to { opacity: 1; transform: none; } }
+@keyframes in-rise { from { opacity: 0; transform: perspective(1400px) translate3d(0, 84px, 0) rotateX(9deg) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes in-soft { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
+@keyframes in-phone { from { opacity: 0; transform: translate3d(0, 56px, 0) scale(.975); } to { opacity: 1; transform: none; } }
+@keyframes out-up { from { opacity: 1; transform: none; } to { opacity: 0; transform: perspective(1400px) translate3d(0, -64px, 0) scale(.965); } }
+@keyframes out-left { from { opacity: 1; transform: none; } to { opacity: 0; transform: perspective(1400px) translate3d(-56px, -40px, 0) scale(.965); } }
+@keyframes out-right { from { opacity: 1; transform: none; } to { opacity: 0; transform: perspective(1400px) translate3d(56px, -40px, 0) scale(.965); } }
+@keyframes out-rise { from { opacity: 1; transform: none; } to { opacity: 0; transform: perspective(1400px) translate3d(0, -56px, 0) rotateX(-8deg) scale(.93); } }
+@keyframes out-head { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(0, -36px, 0) scale(.97); } }
+@keyframes out-phone { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(0, -36px, 0) scale(.965); } }
+@keyframes flow-line { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+@keyframes hero-leave { to { opacity: 0; transform: translateY(-48px); } }
+@keyframes flow-tilt { from { transform: rotateX(16deg) scale(.93); } to { transform: none; } }
+
+/* Browsers without scroll-driven animations: same idea, toggled by script. */
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-flow] { transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1); }
+    [data-flow][data-state="below"] { opacity: 0; transform: translateY(56px); }
+    [data-flow="left"][data-state="below"] { transform: translate(-64px, 24px); }
+    [data-flow="right"][data-state="below"] { transform: translate(64px, 24px); }
+    [data-flow="rise"][data-state="below"] { transform: translateY(80px) scale(.95); }
+    [data-flow][data-state="above"] { opacity: 0; transform: translateY(-40px) scale(.97); }
+    [data-flow="soft"] { opacity: 1 !important; transform: none !important; }
+  }
+}
+
+.pj-tilt { width: 100%; transform-origin: 50% 100%; }
+@media (scripting: none) { .mk-in { opacity: 1; transform: none; } }

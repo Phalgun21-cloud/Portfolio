@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Developer portfolio
 
-## Getting Started
+A compact, responsive developer portfolio built with Next.js, React, and TypeScript. Includes light and dark themes, a project index, grouped mobile technology labels, and a keyboard-accessible achievements gallery.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+npm install
+npm run dev -- --port 3001
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3001](http://localhost:3001). This port keeps the portfolio separate from other applications using port 3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/page.tsx`: section order and page landmarks.
+- `src/app/layout.tsx`: fonts, theme initialization, metadata, and stylesheet imports.
+- `src/app/globals.css`: theme tokens, page container, typography, buttons, focus states, and reduced motion.
+- `src/styles/portfolio.css`: section layouts and their responsive breakpoints. Keep layout changes here instead of adding override stylesheets.
+- `src/components/portfolio/`: one component for each portfolio section. Only interactive sections use client-side state.
+- `src/data/portfolio.ts`: profile, projects, technologies, career, education, and achievements.
+- `src/types/portfolio.ts`: content types.
 
-## Learn More
+Sections use content-driven heights. Wide screens use aligned columns; smaller screens switch to stacked layouts. Horizontal overflow is intentional only inside the achievements gallery.
 
-To learn more about Next.js, take a look at the following resources:
+## Checks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Personalize before publishing
 
-## Deploy on Vercel
+The current Phalgun Bhirud profile and credentials are fictional demo content. Replace them with real information in the content data. Configure real project, social, resume, and credential links; missing destinations are shown as unavailable rather than broken links.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact form opens an email draft in the visitor's mail application. It does not send messages or store submissions. Update the email address and set `NEXT_PUBLIC_SITE_URL` to the final site origin before publishing. Update the identity and existing sharing metadata in `src/app/layout.tsx` to match.

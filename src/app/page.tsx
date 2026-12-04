@@ -1,23 +1,28 @@
-import Navbar from "@/components/layout/Navbar";
-import Preloader from "@/components/layout/Preloader";
-import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Projects from "@/components/sections/Projects";
-import Skills from "@/components/sections/Skills";
-import Contact from "@/components/sections/Contact";
+import { About } from "@/components/portfolio/About";
+import { Contact } from "@/components/portfolio/Contact";
+import { Achievements } from "@/components/portfolio/Achievements";
+import { Footer } from "@/components/portfolio/Footer";
+import { Hero } from "@/components/portfolio/Hero";
+import { Navbar } from "@/components/portfolio/Navbar";
+import { Projects } from "@/components/portfolio/Projects";
+import { Skills } from "@/components/portfolio/Skills";
+import { ProfessionalStory } from "@/components/portfolio/Timeline";
 
 export default function Home() {
   return (
     <>
-      <Preloader />
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <main className="flex flex-col min-h-screen relative z-10">
+      <main id="main-content">
         <Hero />
         <About />
-        <Projects />
         <Skills />
+        <Projects />
+        <ProfessionalStory />
+        <Achievements />
         <Contact />
       </main>
+      <Footer />
     </>
   );
 }

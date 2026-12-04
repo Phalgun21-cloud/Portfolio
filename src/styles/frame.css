@@ -1,0 +1,56 @@
+/* Framing: on desktop every section is composed for one screen. The section
+   fills the viewport below the header, its content is centred, and type and
+   spacing scale with the window's height as well as its width. */
+
+html { scroll-padding-top: 0; }
+/* A little air between one section and the next. */
+main > section ~ section { margin-top: clamp(28px, 6svh, 64px); }
+
+@media (min-width: 901px) {
+  :root { --top: clamp(84px, 11.4svh, 112px); --gap: clamp(12px, 1.8svh, 18px); }
+  .sec { display: grid; align-content: center; min-height: 100svh; padding: var(--top) 0 clamp(28px, 4.4svh, 56px); }
+  .sec > .container { margin-inline: auto; }
+
+  /* One-line headings, so content starts near the top of the screen. */
+  .sh { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); align-items: end; gap: 8px 48px; margin-bottom: clamp(20px, 3.4svh, 40px); }
+  .sh-kicker { margin-bottom: clamp(6px, 1.2svh, 14px); }
+  .sh-title { font-size: clamp(40px, min(5vw, 9svh), 80px); line-height: 1; }
+  .sh:not(.is-pinned) .ml-line, .contact-head .ml-line { display: inline; }
+  .sh-lead { margin-bottom: 6px; font-size: 16px; line-height: 1.5; }
+  .sh.is-pinned .sh-title { font-size: clamp(44px, min(5.2vw, 10svh), 84px); }
+  .sh.is-pinned .sh-lead { margin-top: 10px; }
+
+  /* Profile */
+  .plate { padding: clamp(16px, 2.6svh, 28px) 24px; }
+  .plate-mark { min-height: clamp(104px, 16svh, 230px); margin: 0 0 clamp(8px, 1.4svh, 16px); }
+  .plate-mark .rosette { width: min(100%, clamp(116px, 18svh, 240px)); }
+  .plate-mark span { width: clamp(56px, 8svh, 98px); height: clamp(56px, 8svh, 98px); font-size: clamp(26px, 3.8svh, 38px); }
+  .plate h3 { font-size: 28px; }
+  .plate > p { margin: 6px auto clamp(10px, 1.6svh, 20px); }
+  .plate dl div { padding-top: clamp(8px, 1.4svh, 15px); }
+  .method { margin-top: var(--gap); padding: clamp(18px, 2.7svh, 38px) 36px clamp(14px, 2.2svh, 32px); }
+  .method-track { left: 43px; top: calc(clamp(18px, 2.7svh, 38px) + 7px); width: calc((100% - 72px) * .75); }
+  .method h3 { margin: clamp(7px, 1.1svh, 18px) 0 3px; font-size: 23px; }
+  .method p { line-height: 1.45; }
+
+  /* Experience and education */
+
+  /* Contact */
+  .contact-head { margin-bottom: clamp(20px, 3.6svh, 44px); }
+  .sh-title.is-xl { font-size: clamp(46px, min(6.4vw, 11.4svh), 108px); }
+  .contact-head p { max-width: none; margin-top: clamp(6px, 1.2svh, 14px); font-size: 17px; }
+  .contact-direct, .contact-form { padding: clamp(24px, 4.2svh, 48px) clamp(28px, 3.4vw, 52px); }
+  .contact-form form { gap: clamp(12px, 2.1svh, 22px) 24px; }
+  .contact-form textarea { height: clamp(76px, 12.4svh, 128px); }
+  .contact-form :is(input, textarea) { padding: 6px 0 9px; }
+  .contact-direct { gap: 24px; }
+  .contact-direct dl div { padding: clamp(9px, 1.5svh, 14px) 0; }
+  .contact-email { margin: 12px 0 8px; }
+  .ft { padding-top: clamp(36px, 6svh, 80px); }
+}
+@media (max-width: 900px) { html { scroll-padding-top: 30px; } .sec { padding-top: clamp(84px, 18vw, 120px); } }
+/* Longer headings: sized to stay on one line. */
+@media (min-width: 901px) {
+  :is(.ecosystem-section, .ac) .sh { grid-template-columns: minmax(0, 1fr) minmax(0, 270px); }
+  :is(.ecosystem-section, .ac) .sh-title { font-size: clamp(36px, min(4.3vw, 7.7svh), 64px); }
+}

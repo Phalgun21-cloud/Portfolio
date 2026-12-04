@@ -1,0 +1,92 @@
+/* Footer: three short columns, the name as a signature that ripples under the
+   cursor, and a floating glass dock. */
+
+.ft { padding-top: clamp(80px, 9vw, 130px); }
+.ft-cols { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: clamp(28px, 4vw, 64px); padding-bottom: clamp(30px, 4svh, 48px); }
+.ft-col h2 { margin: 0 0 16px; color: var(--accent-ink, var(--accent)); font: italic 400 22px/1 var(--font-display); letter-spacing: -.01em; }
+.ft-col ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ft-cols nav ul { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+
+/* Links: the arrow slides in and the label leans after it. */
+.ft-link { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 7px 0; color: var(--ivory); font-size: 15px; text-shadow: 0 1px 2px rgba(3, 4, 2, .5); }
+.ft-link > span:first-child:not(.ft-icon) { color: var(--text-muted); font: 500 11px/1 var(--font-mono); letter-spacing: .06em; transition: color .3s; }
+.ft-link > svg { width: 15px; height: 15px; color: var(--accent-ink, var(--accent)); opacity: 0; transform: translate(-8px, 6px); transition: opacity .3s, transform .45s var(--ease-out); }
+.ft-link[aria-disabled="true"] { color: var(--text-secondary); }
+.ft-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: rgba(255, 255, 255, .06); transition: background-color .35s var(--ease-out), color .35s, transform .45s var(--ease-out); }
+.ft-icon svg { width: 15px; height: 15px; }
+@media (hover: hover) and (pointer: fine) {
+  .ft-link { transition: transform .45s var(--ease-out), color .3s; }
+  a.ft-link:hover { transform: translateX(6px); color: var(--accent-ink, var(--accent)); }
+  a.ft-link:hover > svg { opacity: 1; transform: none; }
+  a.ft-link:hover > span:first-child:not(.ft-icon) { color: var(--accent-ink, var(--accent)); }
+  a.ft-social:hover .ft-icon { background: var(--accent); color: #0b0e07; transform: rotate(-8deg) scale(1.06); }
+}
+
+/* Now: availability with a live pulse, place and local time. */
+.ft-now p { margin: 0; }
+.ft-status { display: flex; align-items: center; gap: 10px; color: var(--ivory); font-size: 15px; }
+.ft-status i { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.ft-status i::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--accent); opacity: 0; animation: nx-ping 2.6s ease-out infinite; }
+.ft-place { margin-top: 14px !important; color: var(--text-secondary); font-size: 14.5px; }
+.ft-clock { margin-top: 4px !important; color: var(--text-secondary); font-size: 14.5px; }
+.ft-clock span { color: var(--ivory); font: 400 30px/1.2 var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-right: 4px; }
+
+/* The signature: the letter under the cursor lifts and lights; its
+   neighbours follow a little, like a ripple. */
+.ft-mark { padding-top: clamp(4px, 1vw, 14px); }
+.ft-mark span { transition: translate .6s cubic-bezier(.2, .9, .3, 1.2); }
+.ft-mark b { transition: color .45s var(--ease-out), text-shadow .45s; }
+@media (hover: hover) and (pointer: fine) {
+  .ft-mark span:hover { translate: 0 -.14em; }
+  .ft-mark span:hover b { color: var(--accent-ink, var(--accent)); text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .ft-mark span:has(+ span:hover), .ft-mark span:hover + span { translate: 0 -.07em; }
+  .ft-mark span:has(+ span + span:hover), .ft-mark span:hover + span + span { translate: 0 -.025em; }
+}
+
+/* The dock: one floating glass capsule along the bottom. */
+.ft-dock {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: -8px; padding: 8px 8px 8px 22px; border-radius: 999px;
+  color: var(--text-secondary); font-size: 13.5px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 60%), color-mix(in srgb, var(--background) 70%, transparent);
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.ft-dock > span:first-child { color: var(--ivory); }
+.ft-made { margin-left: auto; }
+.ft-demo { flex: 1 1 260px; color: var(--text-muted); }
+
+/* Back to top: an orb in a ring that fills as you scroll down. */
+.ft-top { display: inline-flex; align-items: center; gap: 12px; height: 46px; padding: 0 4px 0 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .06); color: var(--ivory); font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background-color .35s; }
+.ft-orb {
+  position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #0b0e07;
+  background: radial-gradient(circle at 34% 28%, #fbffe8, var(--accent) 50%, color-mix(in srgb, var(--accent) 70%, #000));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 50%, transparent); transition: transform .5s var(--ease-out);
+}
+.ft-orb::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; padding: 2px; background: conic-gradient(var(--accent) calc(var(--p, 0) * 1turn), rgba(255, 255, 255, .12) 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.ft-orb svg { width: 17px; height: 17px; stroke-width: 2.4; transition: transform .5s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .ft-top:hover { background: rgba(255, 255, 255, .1); }
+  .ft-top:hover .ft-orb { transform: translateY(-3px); }
+  .ft-top:hover .ft-orb svg { animation: ft-lift .9s var(--ease-out) infinite; }
+}
+@keyframes ft-lift { 0% { transform: translateY(0); opacity: 1; } 45% { transform: translateY(-14px); opacity: 0; } 46% { transform: translateY(14px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+.ft-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+:root[data-theme="light"] .ft-link { text-shadow: none; }
+:root[data-theme="light"] .ft-icon, :root[data-theme="light"] .ft-top { background: rgba(8, 8, 8, .05); }
+:root[data-theme="light"] .ft-dock { box-shadow: 0 18px 40px -20px rgba(40, 60, 10, .3), inset 0 1px 0 #fff, inset 0 0 0 1px rgba(8, 8, 8, .05); }
+:root[data-theme="light"] .ft-orb::before { background: conic-gradient(var(--accent) calc(var(--p, 0) * 1turn), rgba(8, 8, 8, .1) 0); }
+
+@media (max-width: 900px) {
+  .ft-cols { grid-template-columns: 1fr 1fr; }
+  .ft-cols nav { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .ft-cols { grid-template-columns: 1fr; }
+  .ft-dock { border-radius: 24px; padding: 14px; }
+  .ft-made { margin-left: 0; }
+  .ft-top { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-mark span, .ft-link, .ft-orb, .ft-orb svg { transition: none; animation: none !important; translate: none !important; }
+  .ft-status i::after { animation: none; }
+}

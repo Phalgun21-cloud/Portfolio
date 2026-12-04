@@ -1,0 +1,69 @@
+/* Hero headline: one crystal word standing on water. Its letters rise out of
+   the waterline and sink back into it; the reflection is the same word turned
+   over, so the two always meet at the surface. */
+
+.hero-copy { width: 100%; }
+.hero-title { --noun: clamp(56px, min(6.25vw, 12.4svh), 114px); --max: 1.56; position: relative; margin: 0; font-size: var(--noun); line-height: 1; letter-spacing: 0; text-wrap: initial; text-shadow: none; }
+
+/* The verb leans over the top of the word. */
+.hero-verb { position: relative; z-index: 2; display: flex; align-items: baseline; gap: .2em; margin: 0 0 -.335em -.02em; text-shadow: none; color: var(--ivory); font: 400 .9em/1.16 var(--font-display); letter-spacing: -.045em; translate: 0 calc((var(--max) - var(--fit)) * .71 * var(--noun)); transition: translate .9s var(--ease-out) .25s; animation: hero-rise 1s var(--ease-out) backwards .1s; }
+.hero-verbs { display: grid; overflow: clip; padding: 0 .16em .08em .06em; margin: 0 -.16em -.08em -.06em; }
+.hero-verbs em { grid-area: 1 / 1; font-style: italic; opacity: 0; transform: translateY(-70%); transition: transform .6s cubic-bezier(.6, 0, .85, .4), opacity .4s ease-in; }
+.hero-verbs em.is-on { opacity: 1; transform: none; transition: none; animation: hero-verb 1s var(--ease-out) .3s backwards; }
+@keyframes hero-verb { from { opacity: 0; transform: translateY(80%); } }
+
+/* The word. The box ends exactly on the baseline, which is the waterline. */
+.hero-noun { position: relative; display: grid; height: calc(.86em * var(--max)); overflow: clip; padding-inline: .06em; margin-inline: -.1em; font: 800 1em/1 var(--font-sans); letter-spacing: -.055em; text-transform: uppercase; }
+.hero-word { grid-area: 1 / 1; display: flex; align-self: end; height: .86em; font-size: calc(1em * var(--fit)); white-space: nowrap; }
+.hero-word i {
+  display: block; height: 1.14em; padding-right: .06em; margin-right: -.06em; font-style: normal; color: transparent;
+  background: linear-gradient(180deg, #fbffe8 16%, #e9ff9c 28%, #d2ff45 41%, #c6ff1a 54%, #8fc400 57%, #b8f214 70%, #e6ff8a 84%); -webkit-background-clip: text; background-clip: text;
+  transform: translateY(104%); transition: transform .55s cubic-bezier(.6, 0, .9, .35) calc(var(--d) * 24ms);
+}
+.hero-word.is-on i { transform: none; transition: none; animation: hero-surface 1.15s var(--ease-out) calc(var(--d) * 55ms + 380ms) backwards; }
+@keyframes hero-surface { from { transform: translateY(104%); } }
+
+/* The water: a lit surface, the reflection, and a ring when the word changes. */
+/* The shader draws the word when it can; this text is the fallback. */
+.water-word { position: absolute; z-index: 1; max-width: none; pointer-events: none; opacity: 0; transition: opacity .3s; }
+[data-lit] .water-word { opacity: 1; }
+[data-lit] .hero-noun { visibility: hidden; }
+[data-lit] .hero-word i { animation: none !important; transition: none; }
+[data-lit] .hero-water .hero-noun { display: none; }
+[data-lit] .hero-ripple { display: none; }
+[data-lit] .hero-water::before, [data-lit] .hero-water::after { content: none; }
+.hero-water { position: relative; display: block; height: .6em; }
+.hero-water::before { content: ""; position: absolute; left: -.2em; right: 4%; top: -1px; z-index: 2; height: 1.5px; background: linear-gradient(90deg, transparent, #fff 8%, var(--accent) 50%, transparent); animation: hero-surface-line 1.4s var(--ease-out) .25s backwards; transform-origin: left; }
+.hero-water::after { content: ""; position: absolute; left: -8%; right: 14%; top: -.34em; z-index: -1; height: .8em; background: radial-gradient(closest-side, rgba(198, 255, 26, .3), rgba(198, 255, 26, .09) 45%, transparent); animation: hero-surface-line 1.4s var(--ease-out) .25s backwards; }
+@keyframes hero-surface-line { from { transform: scaleX(0); } }
+.hero-water .hero-noun {
+  opacity: .6; transform: translateY(calc(.86em * var(--max) * .5)) scaleY(-.5); transform-origin: 0 0;
+  mask: linear-gradient(to top, #000, rgba(0, 0, 0, .4) 45%, transparent 92%), repeating-linear-gradient(to top, #000 0 .055em, rgba(0, 0, 0, .25) .062em .078em); mask-composite: intersect;
+}
+.hero-water .hero-word { animation: hero-sway 5.5s ease-in-out infinite alternate; transform-origin: 0 100%; }
+@keyframes hero-sway { from { transform: skewX(-5deg); } to { transform: skewX(5deg); } }
+.hero-ripple { position: absolute; left: 0; top: -.09em; z-index: 1; width: 100%; height: .18em; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--accent) 80%, #fff); mask: linear-gradient(transparent 30%, #000); opacity: 0; animation: hero-ripple 1.7s var(--ease-out) .35s; }
+@keyframes hero-ripple { from { opacity: .75; transform: scaleX(.12); } to { opacity: 0; transform: scale(1.08, 2); } }
+
+.hero-desc { max-width: 470px; margin: clamp(10px, 2svh, 22px) 0 0; color: var(--text-secondary); font-size: clamp(15.5px, 1.12vw, 17.5px); line-height: 1.58; text-wrap: pretty; }
+.hero-desc strong { color: var(--ivory); font-weight: 550; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: clamp(20px, 3.2svh, 34px); text-shadow: none; }
+
+:root[data-theme="light"] .hero-word i { background-image: linear-gradient(180deg, #3f7d00 14%, #5ea500 40%, #84cc16 55%, #4e9a06 56.5%, #6cb000 72%, #a3e635 86%); }
+:root[data-theme="light"] .hero-water::before { background: linear-gradient(90deg, transparent, rgba(78, 154, 6, .7) 8%, var(--accent) 46%, transparent); }
+
+body:has(.portfolio-background[data-motion="still"]) .hero-water .hero-word { animation-play-state: paused; }
+@media (max-width: 900px) {
+  .hero-title { --noun: clamp(52px, min(16.3vw, 9.6svh), 128px); }
+  .hero-art { height: min(66vw, 27.4svh); }
+  .hero-water { height: .5em; }
+  .hero-desc { margin-top: 8px; font-size: 15px; line-height: 1.5; }
+  .hero-actions { gap: 10px; margin-top: 16px; }
+}
+@media (max-width: 420px) {
+  .hero-actions { flex-wrap: nowrap; }
+  .hero-actions .btn { height: 48px; gap: 10px; padding-left: 17px; font-size: 14.5px; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-verb, .hero-verbs em, .hero-word i, .hero-water .hero-word, .hero-water::before, .hero-water::after, .hero-ripple { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,38 @@
+/* Site background: acid-lime light streams under drifting frosted glass. */
+body { isolation: isolate; }
+
+.portfolio-background { position: fixed; inset: 0; z-index: -1; overflow: clip; pointer-events: none; contain: strict; background: var(--background); }
+.river { display: block; width: 100%; height: 100%; }
+/* No WebGL: a still wash of the same light. */
+.portfolio-background.is-fallback { background: radial-gradient(60% 50% at 50% 50%, color-mix(in srgb, var(--accent) 24%, transparent), transparent), var(--background); }
+.portfolio-background.is-fallback .river { display: none; }
+
+
+
+.background-motion-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-bright);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  box-shadow: 0 4px 16px #00000024;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.background-motion-toggle svg { width: 13px; height: 13px; }
+.background-motion-toggle.is-paused { display: inline-flex; align-items: center; gap: 8px; width: auto; padding: 0 14px; border-color: var(--accent); border-radius: 999px; color: var(--accent-ink, var(--accent)); font-size: 13px; }
+.background-motion-toggle:hover { color: var(--text-primary); border-color: var(--highlight); }
+
+
+@media (max-width: 700px) {
+  .background-motion-toggle { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .background-motion-toggle { display: none; }
+}

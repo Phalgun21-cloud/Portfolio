@@ -1,0 +1,97 @@
+/* Crystal: every glass surface, cut and polished.
+   Refraction itself happens in the river shader (streams bend and flare at the
+   edges); here are the body, the bevel, the prismatic rim and the float.
+   No backdrop blur anywhere, so nothing is re-blurred per frame. */
+
+:root {
+  --crystal-body:
+    linear-gradient(128deg, rgba(255, 255, 255, .2) 0%, rgba(255, 255, 255, .07) 13%, transparent 31%),
+    linear-gradient(308deg, rgba(120, 225, 255, .09) 0%, transparent 24%),
+    radial-gradient(90% 60% at 100% 100%, rgba(198, 255, 26, .1), transparent 70%),
+    radial-gradient(120% 90% at 0% 0%, rgba(214, 240, 190, .07), transparent 65%),
+    rgba(150, 175, 120, .045);
+  --crystal-bevel:
+    inset 0 26px 50px -30px rgba(255, 255, 255, .16), inset 0 -30px 60px -40px rgba(198, 255, 26, .28);
+  /* The light a crystal throws beneath itself. */
+  --crystal-cast: 0 2px 4px rgba(0, 0, 0, .3), 0 26px 60px -14px rgba(0, 0, 0, .6), 0 60px 90px -50px rgba(198, 255, 26, .34);
+  --glass-bg: var(--crystal-body);
+  --glass-shadow: var(--crystal-cast), var(--crystal-bevel);
+  --rim: conic-gradient(from 200deg at var(--mx, 24%) var(--my, 0%), rgba(255, 255, 255, .95), rgba(255, 255, 255, .16) 14%, rgba(198, 255, 26, .62) 27%, rgba(255, 255, 255, .08) 42%, rgba(120, 225, 255, .66) 58%, rgba(255, 255, 255, .1) 72%, rgba(226, 190, 255, .42) 84%, rgba(255, 255, 255, .95));
+}
+:root[data-theme="light"] {
+  --crystal-body: linear-gradient(128deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .55) 22%, rgba(255, 255, 255, .42) 60%, rgba(255, 255, 255, .7) 100%);
+  --crystal-bevel: inset 0 -30px 60px -40px rgba(132, 204, 22, .2);
+  --crystal-cast: 0 26px 60px -18px rgba(52, 64, 12, .22), 0 50px 80px -50px rgba(132, 204, 22, .3);
+  --rim: conic-gradient(from 200deg at var(--mx, 24%) var(--my, 0%), #fff, rgba(132, 204, 22, .22) 18%, rgba(132, 204, 22, .5) 30%, rgba(255, 255, 255, .9) 46%, rgba(20, 120, 150, .4) 60%, rgba(255, 255, 255, .9) 76%, #fff);
+}
+
+/* ── Body and rim ────────────────────────────────────────────────────────── */
+/* No lines on the cards: the body, its light and its shadow carry the shape. */
+.glass, .glass.ecosystem-panel { border: 0; background: var(--crystal-body); box-shadow: var(--glass-shadow); }
+:root:not([data-theme="light"]) .glass { --text-secondary: #d0d3c6; --text-muted: #aeb1a2; text-shadow: 0 1px 2px rgba(3, 4, 2, .6); }
+:root:not([data-theme="light"]) .glass :is(.btn-primary, .nx-cta, .chip, kbd, input, textarea) { text-shadow: none; }
+.glass::before, .glass.ecosystem-panel::before {
+  content: none; position: absolute; inset: -1px; z-index: 4; padding: 1.25px; border: 0; border-radius: inherit; pointer-events: none; opacity: .85;
+  background: var(--rim); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); transition: opacity .5s var(--ease-out);
+}
+/* Light in the glass: a soft spot at the cursor and one glint that crosses. */
+.glass::after {
+  inset: 0; z-index: -1;
+  background:
+    linear-gradient(112deg, transparent 43%, rgba(255, 255, 255, .13) 48%, rgba(255, 255, 255, .03) 52%, transparent 57%) 130% 0 / 260% 100% no-repeat,
+    radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .13), rgba(198, 255, 26, .05) 45%, transparent 72%);
+  transition: opacity .5s var(--ease-out), background-position 1.5s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .glass:hover::before { opacity: 1; }
+  .glass:hover::after { background-position: -40% 0, 0 0; }
+}
+.pj-card.is-current, .ac-slide.is-current { border-color: transparent; box-shadow: var(--crystal-cast), var(--crystal-bevel), 0 0 110px rgba(198, 255, 26, .1); }
+
+/* Surfaces set inside a crystal are tinted, not opaque. */
+:root:not([data-theme="light"]) .tech-readout { background: linear-gradient(200deg, rgba(255, 255, 255, .07), transparent 40%), rgba(150, 175, 120, .04); }
+:root:not([data-theme="light"]) .ecosystem-canvas { background: radial-gradient(ellipse at center, rgba(198, 255, 26, .05), transparent 72%); }
+:root:not([data-theme="light"]) .pj-stage { background: radial-gradient(80% 60% at 50% 108%, rgba(198, 255, 26, .26), transparent 70%), radial-gradient(60% 50% at 88% 0%, rgba(120, 225, 255, .14), transparent 70%), rgba(4, 5, 3, .18); box-shadow: inset 0 20px 50px -30px rgba(0, 0, 0, .7); }
+:root:not([data-theme="light"]) .ac-plaque { background: radial-gradient(70% 60% at 50% 45%, rgba(198, 255, 26, .2), transparent 75%), rgba(4, 5, 3, .16); }
+.case .pj-stage { background: radial-gradient(80% 62% at 50% 108%, rgba(198, 255, 26, .2), transparent 70%), #070906; }
+:root:not([data-theme="light"]) .stack-v2 :is(.tech-node, .tech-chip):not(.active) { background: linear-gradient(140deg, rgba(255, 255, 255, .13), transparent 45%), rgba(9, 12, 6, .72); box-shadow: 0 8px 22px rgba(0, 0, 0, .34); }
+
+/* ── Float ───────────────────────────────────────────────────────────────── */
+/* Uses the separate `translate` property, so it never fights the scroll
+   transitions (transform). Each card keeps its own slow time. */
+/* Fixed values only: a variable inside the keyframes would keep this off the
+   compositor and recalculate styles for every card on every frame. */
+@keyframes crystal-float { from { translate: 0 5px; } to { translate: 0 -5px; } }
+@keyframes crystal-float-soft { from { translate: 0 3.5px; } to { translate: 0 -3.5px; } }
+@media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+  .glass { --float: crystal-float; --tempo: 5.6s; --phase: 0s; }
+  .glass:nth-child(2n) { --tempo: 6.4s; --phase: -2.1s; }
+  .glass:nth-child(3n) { --tempo: 7.1s; --phase: -4.3s; }
+  .glass:nth-child(4n + 1) { --phase: -1.2s; }
+  .glass.ecosystem-panel, .glass.contact-card, .glass.method { --float: crystal-float-soft; --tempo: 7.6s; }
+  .glass:not([data-flow]):not(.hero-rise) { animation: var(--float) var(--tempo) cubic-bezier(.45, 0, .55, 1) var(--phase) infinite alternate; }
+  @supports (animation-timeline: view()) {
+    .glass[data-flow] {
+      animation-name: var(--fin), var(--fout), var(--float);
+      animation-duration: auto, auto, var(--tempo);
+      animation-timing-function: cubic-bezier(.2, .75, .3, 1), cubic-bezier(.55, 0, .85, .5), cubic-bezier(.45, 0, .55, 1);
+      animation-delay: 0s, 0s, var(--phase);
+      animation-iteration-count: 1, 1, infinite;
+      animation-direction: normal, normal, alternate;
+      animation-fill-mode: both, forwards, none;
+      animation-timeline: view(), view(), auto;
+      animation-range: cover 0% cover 17vh, cover calc(100% - 19vh) cover calc(100% - 5vh), normal;
+    }
+  }
+  @supports not (animation-timeline: view()) {
+    .glass[data-flow] { animation: var(--float) var(--tempo) cubic-bezier(.45, 0, .55, 1) var(--phase) infinite alternate; }
+  }
+  /* At rest while you point at it, type in it, or pause the background. */
+  .glass:hover, .glass:focus-within, body:has(.portfolio-background[data-motion="still"]) .glass { animation-play-state: running, running, paused; }
+  .glass:not([data-flow]):is(:hover, :focus-within), body:has(.portfolio-background[data-motion="still"]) .glass:not([data-flow]) { animation-play-state: paused; }
+  /* Held still while the page is scrolling: a running float makes the browser
+     redo style work for every card on every scroll frame. It resumes the
+     moment scrolling stops, and a 5px drift is invisible mid-scroll anyway. */
+  html.lenis-scrolling .glass[data-flow] { animation-play-state: running, running, paused; }
+  html.lenis-scrolling .glass:not([data-flow]) { animation-play-state: paused; }
+}

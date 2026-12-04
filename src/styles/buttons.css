@@ -1,0 +1,194 @@
+/* Buttons, drawn from the river they sit on.
+   emerging the main buttons: obsidian glass and a lit orb; on hover the
+            light pours out of the orb and floods the capsule
+   liquid   glass buttons fill with lime that rises in a moving wave
+   quiet    small controls fill from the point the cursor enters (ButtonFx)
+   Every label ripples letter by letter. Hover effects are for real pointers;
+   every button has press and focus states. */
+
+:root { --flood: #0a0b06; --flood-ink: #c6ff1a; --on-accent: #0a0b06; }
+:root[data-theme="light"] { --flood: #12130d; --flood-ink: #84cc16; --on-accent: #0b0e07; }
+@property --beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* ── Parts ───────────────────────────────────────────────────────────────── */
+/* Each letter rolls up to its own copy, a few milliseconds after the last. */
+.roll { display: inline-block; vertical-align: bottom; line-height: 1.35; }
+.roll-word { display: inline-flex; white-space: pre; }
+.roll-ch { display: inline-block; overflow: clip; overflow-clip-margin: 1px; }
+.roll-ch > span { position: relative; display: block; transition: transform .6s cubic-bezier(.7, 0, .2, 1) calc(var(--i, 0) * 22ms); }
+.roll-ch > span::after { content: attr(data-ch) / ""; position: absolute; left: 0; top: 100%; }
+.swap { position: relative; display: inline-block; flex: none; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; transition: background-color .4s var(--ease-out), color .4s var(--ease-out); --dx: 0; --dy: 0; }
+.swap.to-ne { --dx: 1; --dy: -1; } .swap.to-down { --dy: 1; } .swap.to-up { --dy: -1; } .swap.to-left { --dx: -1; } .swap.to-right { --dx: 1; }
+.swap svg { position: absolute; inset: 0; width: 18px; height: 18px; margin: auto; transition: transform .55s var(--ease-out); }
+.swap svg + svg { transform: translate(calc(var(--dx) * -34px), calc(var(--dy) * -34px)); }
+
+/* ── Current: the main buttons ───────────────────────────────────────────── */
+.btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 14px; height: 52px; padding: 0 24px; overflow: hidden; border: 0; border-radius: 999px; font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.btn, .nx-cta, .button { transition: color .4s var(--ease-out), box-shadow .6s var(--ease-out), translate .5s var(--ease-out), scale .25s var(--ease-out); }
+/* Obsidian glass with a fine lime rim; the arrow lives in a lit orb that sends
+   out a slow pulse. On hover the light emerges from the orb and floods the
+   capsule. Only transform and opacity move, so it stays on the compositor. */
+.btn-primary, .nx-cta, .button-primary {
+  --orb: 40px; --orb-gap: 6px;
+  overflow: hidden; color: var(--ivory); border: 1px solid transparent;
+  background:
+    radial-gradient(70% 140% at 100% 50%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%) padding-box,
+    linear-gradient(180deg, rgba(255, 255, 255, .07), transparent 55%) padding-box,
+    linear-gradient(#0b0e07, #0b0e07) padding-box,
+    linear-gradient(115deg, color-mix(in srgb, var(--accent) 85%, #fff), color-mix(in srgb, var(--accent) 14%, transparent) 38%, color-mix(in srgb, var(--accent) 22%, transparent) 62%, color-mix(in srgb, var(--accent) 90%, transparent)) border-box;
+  box-shadow: 0 14px 34px -18px color-mix(in srgb, var(--accent) 80%, transparent), inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+.btn-primary { padding: 0 var(--orb-gap) 0 24px; gap: 16px; }
+/* The flood: a disc of light parked behind the orb, ready to grow. */
+.btn-primary::before, .nx-cta::before {
+  content: ""; position: absolute; z-index: -1; right: var(--orb-gap); top: 50%; width: var(--orb); height: var(--orb); margin-top: calc(var(--orb) / -2);
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 70%, #fff) 0%, var(--accent) 38%, color-mix(in srgb, var(--accent) 88%, #000) 100%);
+  transform: scale(1); transition: transform .8s cubic-bezier(.7, 0, .2, 1);
+}
+/* The orb: lit from above, glowing, sending out a slow pulse of light. */
+.btn-primary .swap, .nx-cta .swap {
+  z-index: 1; overflow: visible; color: #0b0e07;
+  background: radial-gradient(circle at 34% 28%, #fbffe8 0%, color-mix(in srgb, var(--accent) 60%, #fff) 18%, var(--accent) 48%, color-mix(in srgb, var(--accent) 70%, #000) 100%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent), 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent), inset 0 -3px 6px rgba(0, 0, 0, .25);
+  transition: color .45s var(--ease-out) .1s, box-shadow .5s var(--ease-out), scale .5s var(--ease-out);
+}
+.btn-primary .swap svg, .nx-cta .swap svg { stroke-width: 2.4; }
+.btn-primary .swap > svg { overflow: visible; }
+.btn-primary .swap::after, .nx-cta .swap::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 80%, transparent);
+  opacity: 0; animation: orb-pulse 3.2s cubic-bezier(.2, .7, .3, 1) infinite;
+}
+.btn-primary .swap { clip-path: none; }
+.btn-primary .swap svg, .nx-cta .swap svg { clip-path: circle(50% at 50% 50%); }
+@keyframes orb-pulse { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.9); } }
+.btn-primary:disabled { cursor: progress; }
+:root[data-theme="light"] :is(.btn-primary, .nx-cta) { --ivory: #f1efe4; }
+
+.nx-cta { --orb: 28px; --orb-gap: 4px; position: relative; isolation: isolate; gap: 10px; height: 38px; padding: 0 var(--orb-gap) 0 15px; border-radius: 12px; color: var(--ivory); }
+.nx-cta::before { border-radius: 8px; }
+.nx-cta .swap { width: 28px; height: 28px; border-radius: 8px; }
+.nx-cta .swap svg { width: 14px; height: 14px; clip-path: inset(0 round 8px); }
+.nx-cta:hover { transform: none; filter: none; }
+
+/* ── Liquid: glass buttons that fill with lime ───────────────────────────── */
+:is(.btn-ghost, .round, .ac-controls button, .stack-links button, .tech-links button, .nx-menu-tools button, .nx-menu-tools a, .button-secondary) {
+  position: relative; isolation: isolate; overflow: hidden;
+  transition: color .3s var(--ease-out) .08s, box-shadow .5s var(--ease-out), translate .5s var(--ease-out), scale .25s var(--ease-out), opacity .3s;
+}
+:is(.btn-ghost, .round, .ac-controls button, .stack-links button, .tech-links button, .nx-menu-tools button, .nx-menu-tools a, .button-secondary)::before {
+  content: ""; position: absolute; left: -10%; width: 120%; top: -14px; bottom: 0; z-index: -1; pointer-events: none;
+  /* Lit at the surface, thinning with depth: liquid light in glass. */
+  background: linear-gradient(color-mix(in srgb, var(--accent) 95%, #fff) 0 3px, color-mix(in srgb, var(--accent) 46%, transparent) 15px, color-mix(in srgb, var(--accent) 16%, transparent) 70%, color-mix(in srgb, var(--accent) 26%, transparent));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='14' viewBox='0 0 64 14'%3E%3Cpath d='M0 7 C 16 0 16 0 32 7 S 48 14 64 7 V14 H0Z'/%3E%3C/svg%3E") 0 0 / 64px 14px repeat-x, linear-gradient(#000 0 0) 0 13px / 100% 100% no-repeat;
+  translate: 0 calc(100% + 2px); transition: translate .7s cubic-bezier(.65, 0, .25, 1);
+}
+:is(.btn-ghost, .round, .ac-controls button, .stack-links button, .tech-links button, .nx-menu-tools button, .nx-menu-tools a, .button-secondary)::after {
+  content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+@keyframes swell { to { mask-position: -64px 0, 0 13px; } }
+.btn-ghost { background: linear-gradient(150deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02) 50%), rgba(8, 11, 5, .55); color: var(--ivory); }
+.btn-ghost:has(.roll + .swap) { padding: 0 6px 0 22px; }
+.btn-ghost .swap { color: var(--accent-ink, var(--accent)); }
+:root[data-theme="light"] .btn-ghost { background: rgba(255, 255, 255, .78); }
+.round { border: 0; background: linear-gradient(150deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02) 50%), rgba(8, 11, 5, .5); }
+
+/* ── Quiet: fill from the cursor ─────────────────────────────────────────── */
+:is(.chip, .nx-icon, .nx-cmd, .hero-stages button, .pj-rail button) { position: relative; }
+:is(.chip, .nx-icon, .nx-cmd, .background-motion-toggle, .hero-stages button, .pj-rail button) {
+  isolation: isolate; overflow: hidden; --fill: var(--accent);
+  transition: color .35s var(--ease-out), border-color .35s var(--ease-out), box-shadow .4s var(--ease-out), translate .5s var(--ease-out), scale .25s var(--ease-out), opacity .3s;
+}
+:is(.chip, .nx-icon, .nx-cmd, .background-motion-toggle, .hero-stages button, .pj-rail button)::before {
+  content: ""; position: absolute; z-index: -1; left: var(--bx, 50%); top: var(--by, 50%); width: 230%; aspect-ratio: 1; border-radius: 50%; background: var(--fill); translate: -50% -50%; scale: 0; transition: scale .7s var(--ease-out); pointer-events: none;
+}
+/* Chips: selecting one is the fill. */
+.chip { border: 1px solid var(--hair); background: rgba(5, 6, 3, .38); }
+.chip.is-active { background: rgba(5, 6, 3, .38); color: var(--on-accent); box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 24%, transparent); }
+.chip.is-active::before { scale: 1; }
+:root[data-theme="light"] .chip, :root[data-theme="light"] .chip.is-active { background: rgba(255, 255, 255, .7); }
+.nx .nx-icon, .nx .nx-cmd { --fill: color-mix(in srgb, var(--accent) 16%, transparent); }
+.pj .pj-rail button { --fill: color-mix(in srgb, var(--accent) 12%, transparent); }
+.hero .hero-stages button { --fill: color-mix(in srgb, var(--ivory) 7%, transparent); }
+.hero-stages b, .hero-stages button > span:last-child { transition: transform .5s var(--ease-out), color .4s; }
+
+/* Search: a thread of light runs round its edge while hovered. */
+.nx-cmd::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; opacity: 0; pointer-events: none; background: conic-gradient(from var(--beam), transparent 62%, var(--accent) 84%, transparent 92%); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); transition: opacity .3s; }
+@keyframes beam { to { --beam: 360deg; } }
+
+.background-motion-toggle:hover { color: var(--on-accent); border-color: var(--accent); }
+
+/* ── Text buttons and links ──────────────────────────────────────────────── */
+.text-link { position: relative; display: inline-flex; align-items: center; gap: 2px; color: var(--ivory); font-size: 15.5px; }
+.text-link { padding: 8px 0; }
+.text-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 1px; background: linear-gradient(90deg, var(--accent) 50%, var(--hair) 50%) 100% 0 / 200% 100%; transition: background-position .6s var(--ease-out); }
+.text-link .swap { width: 28px; height: 28px; color: var(--accent-ink, var(--accent)); }
+.text-link .swap svg { width: 15px; height: 15px; }
+.contact-email, .contact-links a, .ac-copy a, .case-links a { text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) no-repeat 100% 100% / 0 1px; transition: background-size .5s var(--ease-out), color .3s; }
+.contact-copy svg, .contact-after svg { transition: transform .5s var(--ease-out); }
+
+/* Project cards: the call to action answers for the whole card. */
+.pj-more { gap: 12px; }
+.pj-more .swap { width: 34px; height: 34px; color: var(--accent-ink, var(--accent)); box-shadow: inset 0 0 0 1px var(--hair); }
+.pj-more .swap svg { width: 15px; height: 15px; transition: transform .55s var(--ease-out); }
+
+/* Ledger rows. */
+
+/* ── Hover: real pointers only ───────────────────────────────────────────── */
+@media (hover: hover) and (pointer: fine) {
+  /* Labels ripple: every letter rolls up in turn. */
+  :is(.btn, .nx-cta, .text-link, .pj-card, .nx-links a, .button, .ac-controls button):not(:disabled):hover .roll-ch > span { transform: translateY(-100%); }
+  :is(.btn, .nx-cta, .text-link, .pj-card):not(:disabled):hover .swap svg { transform: translate(calc(var(--dx) * 34px), calc(var(--dy) * 34px)); }
+  :is(.btn, .nx-cta, .text-link, .pj-card):not(:disabled):hover .swap svg + svg { transform: none; }
+
+  /* Emerging: light pours out of the orb and floods the capsule. */
+  :is(.btn-primary, .nx-cta):not(:disabled):hover { color: #0b0e07; box-shadow: 0 22px 44px -16px color-mix(in srgb, var(--accent) 95%, transparent), 0 0 70px -12px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .btn-primary:not(:disabled):hover::before { transform: scale(16); }
+  .nx-cta:hover::before { transform: scale(13); }
+  :is(.btn-primary, .nx-cta):not(:disabled):hover .swap { color: var(--accent); background: #0b0e07; box-shadow: 0 0 0 1px rgba(0, 0, 0, .2), 0 6px 16px -6px rgba(0, 0, 0, .6); scale: 1.06; }
+  :is(.btn-primary, .nx-cta):not(:disabled):hover .swap::after { animation: none; }
+
+  /* Liquid: lime rises with a moving wave on its surface. */
+  :is(.btn-ghost, .round, .ac-controls button, .stack-links button, .tech-links button, .nx-menu-tools button, .nx-menu-tools a, .button-secondary):not(:disabled):hover { color: var(--ivory); box-shadow: 0 16px 40px -16px color-mix(in srgb, var(--accent) 60%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+  :is(.btn-ghost, .round, .ac-controls button, .stack-links button, .tech-links button, .nx-menu-tools button, .nx-menu-tools a, .button-secondary):not(:disabled):hover::before { translate: 0 16px; animation: swell 1.1s linear infinite; }
+  .btn-ghost:not(:disabled):hover .swap { color: var(--accent-ink, var(--accent)); }
+  .ac-controls button svg { transition: transform .4s var(--ease-out); }
+  .ac-controls button:first-child:not(:disabled):hover svg { transform: translateX(-3px); }
+  .ac-controls button:last-child:not(:disabled):hover svg { transform: translateX(3px); }
+  .round:hover svg { rotate: 90deg; }
+
+  /* Quiet controls. */
+  :is(.nx-icon, .nx-cmd, .background-motion-toggle, .hero-stages button, .pj-rail button):not(:disabled):hover::before { scale: 1; }
+  .chip:not(.is-active):hover { border-color: var(--accent); color: var(--accent-ink, var(--accent)); }
+  .nx-icon:hover svg { color: var(--accent-ink, var(--accent)); }
+  .nx-cmd:hover::after { opacity: 1; animation: beam 1.8s linear infinite; }
+
+  .hero-stages button:hover b { transform: translateX(5px); }
+  .hero-stages button:hover > span:last-child { transform: translateX(5px); transition-delay: .04s; }
+  .text-link:hover::after { background-position: 0 0; }
+  :is(.contact-email, .contact-links a, .ac-copy a, .case-links a):hover { color: var(--accent-ink, var(--accent)); background-position: 0 100%; background-size: 100% 1px; }
+  .contact-copy:hover svg { transform: translate(-2px, -2px) rotate(-6deg); }
+  .contact-after button:first-child:hover svg { transform: rotate(-200deg); }
+  .contact-after button:last-child:hover svg { transform: translate(-2px, -2px) rotate(-6deg); }
+  .pj-card:hover .pj-more .swap { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .button:hover:not(:disabled) { transform: none; }
+}
+
+/* ── Press and focus ─────────────────────────────────────────────────────── */
+:is(.btn, .nx-cta, .chip, .stack-links button, .button, .nx-menu-tools button):active:not(:disabled) { scale: .965; transition-duration: .12s; }
+:is(.round, .nx-icon, .background-motion-toggle):active { scale: .92; transition-duration: .12s; }
+:is(.btn, .nx-cta, .chip, .stack-links button, .round, .ac-controls button, .nx-icon, .nx-cmd, .text-link, .background-motion-toggle, .contact-copy, .contact-after button, .button):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.hero-stages button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
+:is(.btn, .button):disabled { opacity: .7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary .swap::after, .nx-cta .swap::after { animation: none; }
+  :is(.btn-ghost, .round, .ac-controls button, .stack-links button, .tech-links button, .nx-menu-tools button, .nx-menu-tools a, .button-secondary):hover::before { animation: none !important; }
+  .roll-ch > span { transition: none; transform: none !important; }
+  .swap svg, .hero-stages b, .hero-stages button > span:last-child { transform: none !important; }
+  .swap svg + svg { opacity: 0; }
+  .nx-cmd:hover::after { animation: none; }
+  :is(.btn, .nx-cta, .chip, .round, .nx-icon):active { scale: 1; }
+}
