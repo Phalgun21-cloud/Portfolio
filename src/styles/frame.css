@@ -51,6 +51,6 @@ main > section ~ section { margin-top: clamp(28px, 6svh, 64px); }
 @media (max-width: 900px) { html { scroll-padding-top: 30px; } .sec { padding-top: clamp(84px, 18vw, 120px); } }
 /* Longer headings: sized to stay on one line. */
 @media (min-width: 901px) {
-  :is(.ecosystem-section, .ac) .sh { grid-template-columns: minmax(0, 1fr) minmax(0, 270px); }
-  :is(.ecosystem-section, .ac) .sh-title { font-size: clamp(36px, min(4.3vw, 7.7svh), 64px); }
+  :is(.sx, .ac) .sh { grid-template-columns: minmax(0, 1fr) minmax(0, 270px); }
+  :is(.sx, .ac) .sh-title { font-size: clamp(36px, min(4.3vw, 7.7svh), 64px); }
 }

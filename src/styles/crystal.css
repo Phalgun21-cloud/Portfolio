@@ -68,7 +68,7 @@
   .glass:nth-child(2n) { --tempo: 6.4s; --phase: -2.1s; }
   .glass:nth-child(3n) { --tempo: 7.1s; --phase: -4.3s; }
   .glass:nth-child(4n + 1) { --phase: -1.2s; }
-  .glass.ecosystem-panel, .glass.contact-card, .glass.method { --float: crystal-float-soft; --tempo: 7.6s; }
+  .glass.sx-panel, .glass.contact-card, .glass.method { --float: crystal-float-soft; --tempo: 7.6s; }
   .glass:not([data-flow]):not(.hero-rise) { animation: var(--float) var(--tempo) cubic-bezier(.45, 0, .55, 1) var(--phase) infinite alternate; }
   @supports (animation-timeline: view()) {
     .glass[data-flow] {

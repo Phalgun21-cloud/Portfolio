@@ -29,7 +29,7 @@ export function ProfessionalStory() {
   return <>
     <section className="sec experience" id="experience" aria-labelledby="experience-heading">
       <div className="container">
-        <SectionHeading id="experience-heading" index="4" kicker="Experience" note="still adding to this one" lines={["Learning", "in practice."]} lead="Hackathons, independent projects and community: where most of the learning happens." />
+        <SectionHeading id="experience-heading" index="4" kicker="Experience" note="still adding to this one" lines={["Learning", "in practice."]} lead="Two internships so far, building real software with real teams." />
         <ol className="glass xp" data-flow="up" onPointerMove={trackLight}>
           {portfolio.experience.map((role, i) => (
             <li key={role.organization} className={`xp-item ${open === i ? "is-open" : ""}`}>

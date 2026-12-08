@@ -259,3 +259,4 @@ main { overflow-x: clip; }
   .mnote-text, .hero-note .mnote-text { clip-path: none !important; }
   .mnote-arrow path { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
 }
+.sh-kicker { white-space: nowrap; }

@@ -19,6 +19,7 @@ import "../styles/hero.css";
 import "../styles/profile.css";
 import "../styles/journey.css";
 import "../styles/footer.css";
+import "../styles/stack.css";
 
 const hand = Caveat({ subsets: ["latin"], weight: ["500", "600"], display: "swap", variable: "--font-hand" });
 const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], display: "swap", variable: "--font-newsreader" });
