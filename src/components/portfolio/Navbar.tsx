@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowUp, ArrowUpRight, AtSign, Briefcase, Copy, Download, FolderGit2, Home, Layers3, Menu, Moon, Sparkles, Sun, Trophy, UserRound, X } from "lucide-react";
+import { ArrowUpRight, AtSign, Briefcase, Copy, Download, FolderGit2, Home, Layers3, Menu, Moon, Sparkles, Sun, Trophy, UserRound, X } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { portfolio } from "@/data/portfolio";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
+import { BrandMark } from "./BrandMark";
 import { Roll, Swap } from "./Button";
 import { CommandPalette, type Command } from "./CommandPalette";
 import { goTo, holdScroll } from "./SmoothScroll";
@@ -106,12 +107,7 @@ export function Navbar() {
         <div className="nx-bar">
           <div className="nx-island nx-island-brand" onPointerMove={trackLight}>
             <a className="nx-brand" href="#home" aria-label={scrolled ? "Back to top" : `${profile.name}, home`} onClick={() => setMenuOpen(false)}>
-              <span className="nx-mark" aria-hidden="true">
-                <span className="nx-mark-face">{profile.initials}</span>
-                <span className="nx-mark-face nx-mark-back"><ArrowUp /></span>
-                <i />
-              </span>
-              <span className="nx-brand-text" aria-hidden="true"><strong>{profile.name}</strong><small>AI &amp; DS · Full-stack</small></span>
+              <BrandMark />
             </a>
           </div>
 

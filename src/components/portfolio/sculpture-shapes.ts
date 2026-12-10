@@ -126,3 +126,19 @@ const laptopParts: [number, (r: () => number) => Point][] = [
   [14, (r) => { const col = Math.floor(r() * 13), row = Math.floor(r() * 4), [x, d] = edge(r, 0, 0, 1, 1); return deck(-.86 + (col + x * .74) * .134, .12 + (row + d * .72) * .115, 0); }],
   [5, (r) => { const [x, d] = edge(r, -.26, .66, .26, .92); return deck(x, d, 0); }],
 ];
+
+/* Reorder a cloud so point i lands in the same neighbourhood on every shape:
+   equal-count horizontal bands from top to bottom, each band ordered by angle
+   round the vertical axis. Morphs then flow top to bottom and round, instead of
+   every point flying across the shape to a random partner. */
+export function align(points: Float32Array<ArrayBuffer>, bands = 96): Float32Array<ArrayBuffer> {
+  const n = points.length / 4, order = Array.from({ length: n }, (_, i) => i);
+  order.sort((a, b) => points[b * 4 + 1] - points[a * 4 + 1]);
+  const out = new Float32Array(points.length), size = Math.ceil(n / bands);
+  for (let start = 0; start < n; start += size) {
+    const band = order.slice(start, start + size);
+    band.sort((a, b) => Math.atan2(points[a * 4 + 2], points[a * 4]) - Math.atan2(points[b * 4 + 2], points[b * 4]));
+    band.forEach((src, k) => out.set(points.subarray(src * 4, src * 4 + 4), (start + k) * 4));
+  }
+  return out;
+}
